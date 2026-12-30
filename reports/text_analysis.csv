@@ -1,0 +1,4 @@
+"Dataset","Sample_Lines","Average_Words","Max_Words"
+"Blogs",1000,41.89,378
+"News",1000,33.489,151
+"Twitter",1000,12.782,31

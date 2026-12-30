@@ -1,0 +1,15 @@
+
+# R files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# macOS files
+.DS_Store
+
+# Large raw datasets
+data/*.txt
+
+# Generated temporary files
+Rplots.pdf
