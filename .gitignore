@@ -9,7 +9,7 @@
 .DS_Store
 
 # Large raw datasets
-data/*.txt
+/data/*.txt
 
 # Generated temporary files
 Rplots.pdf
