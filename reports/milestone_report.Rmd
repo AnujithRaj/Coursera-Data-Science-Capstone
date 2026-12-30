@@ -1,78 +1,122 @@
-
 ---
 title: "Milestone Report: Data Science Capstone"
-author: "Anujith"
+author: "Ajit Kumar"
 date: "`r Sys.Date()`"
-output: html_document
+output:
+  html_document:
+    self_contained: true
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE
+)
 ```
 
-## 1. Introduction
+1. Introduction
 
-The goal of this project is to explore the English-language datasets containing blogs, news articles, and Twitter messages. This exploratory analysis helps us understand the data and prepare for building a predictive text algorithm.
+The goal of this project is to explore English-language datasets containing blogs, news articles, and Twitter messages. This exploratory analysis helps us understand text characteristics and prepare for developing a predictive text algorithm.
 
-## 2. Dataset Summary
+2. Dataset Summary
 
 The project contains three training datasets:
 
-| Dataset | Lines | Words | File Size (MB) |
-|---|---:|---:|---:|
-| Blogs | 899,288 | 37,334,131 | 200.42 |
-| News | 1,010,242 | 34,372,530 | 196.28 |
-| Twitter | 2,360,148 | 30,373,543 | 159.36 |
+Dataset	Lines	Words	File Size (MB)
+Blogs	899,288	37,334,131	200.42
+News	1,010,242	34,372,530	196.28
+Twitter	2,360,148	30,373,543	159.36
 
 The Twitter dataset contains the largest number of lines, while the Blogs dataset contains the highest total word count.
 
-## 3. Exploratory Data Analysis
+3. Exploratory Data Analysis
 
 The following plots summarize the size and word counts of the three datasets.
 
 ### Number of Lines
 
-![Dataset Lines](../plots/dataset_lines.png)
+![Number of Lines](../plots/dataset_lines.png)
 
 ### Number of Words
 
-![Dataset Words](../plots/dataset_words.png)
+![Number of Words](../plots/dataset_words.png)
 
 ### Word Distribution
 
 ![Word Distribution](../plots/word_distribution.png)
 
-## 4. Text Analysis Findings
+4. Text Analysis Findings
 
 A sample of 1,000 lines was examined from each dataset.
 
-| Dataset | Average Words per Line | Maximum Words |
-|---|---:|---:|
-| Blogs | 41.890 | 378 |
-| News | 33.489 | 151 |
-| Twitter | 12.782 | 31 |
+Dataset	Average Words per Line	Maximum Words
+Blogs	41.890	378
+News	33.489	151
+Twitter	12.782	31
 
 Key observations:
 
-- Blog entries tend to contain longer text.
-- News articles have a moderate average word count.
-- Twitter messages are considerably shorter.
-- The datasets have different text-length distributions, which will be important when developing the prediction model.
+* Blog entries tend to contain longer text.
+* News articles have a moderate average word count.
+* Twitter messages are considerably shorter.
+* Different text-length distributions will influence the predictive model.
 
-## 5. Plan for Prediction Algorithm
+5. Text Preprocessing
+
+Text preprocessing was performed to prepare the datasets for predictive text modelling.
+
+The preprocessing workflow included:
+
+* Converting text into lowercase.
+* Removing unnecessary punctuation.
+* Removing unwanted characters.
+* Cleaning and normalizing text.
+* Preparing cleaned text samples from blogs, news, and Twitter datasets.
+
+The cleaned sample datasets were saved as CSV files in the reports directory.
+
+6. N-gram Analysis
+
+N-gram analysis was performed to understand frequently occurring word combinations.
+
+Three types of n-grams were generated:
+
+* Unigrams: Individual words.
+* Bigrams: Combinations of two consecutive words.
+* Trigrams: Combinations of three consecutive words.
+
+The frequency results were saved in separate CSV files:
+
+* reports/ngrams/unigrams.csv
+* reports/ngrams/bigrams.csv
+* reports/ngrams/trigrams.csv
+
+These frequency tables will help identify common word patterns and support next-word prediction.
+
+7. Plan for Prediction Algorithm
 
 The next stage will involve:
 
-1. Cleaning and preprocessing the text.
-2. Tokenizing the text into words and n-grams.
-3. Building frequency tables for common word combinations.
-4. Developing a predictive text algorithm using n-gram probabilities.
-5. Testing prediction accuracy and improving the model.
+1. Building a predictive text algorithm using n-gram frequencies.
+2. Calculating probabilities for possible next words.
+3. Implementing next-word suggestions.
+4. Testing prediction accuracy.
+5. Improving the model based on its performance.
 
-## 6. Plan for Shiny Application
+8. Plan for Shiny Application
 
-A Shiny application will be developed to allow users to enter text and receive suggested next words. The application will provide a simple and interactive interface.
+A Shiny application will be developed to allow users to enter text and receive suggested next words.
 
-## 7. Conclusion
+The application will provide:
 
-The three datasets have been successfully downloaded and inspected. Initial exploratory analysis and visualizations have provided useful insights into text length and word distribution. These findings will guide the development of the predictive text algorithm and Shiny application.
+* A simple text input interface.
+* Next-word suggestions.
+* An interactive user experience.
+* Predictions based on the trained n-gram model.
+
+9. Conclusion
+
+The three datasets have been successfully downloaded and inspected. Exploratory data analysis, text visualization, text preprocessing, and n-gram analysis have been completed.
+
+The results provide a foundation for developing the predictive text algorithm and interactive Shiny application in the next stage of the project.
